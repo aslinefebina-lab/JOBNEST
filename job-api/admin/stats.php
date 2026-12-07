@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__ . "/../config/db.php";auth(["admin"]);$data=[];foreach(["jobs","companies","candidates","applications"] as $t){$data[$t]=(int)$pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn();}$data["latest"]=$pdo->query("SELECT j.id,j.title,j.location,j.created_at,c.company_name FROM jobs j JOIN companies c ON c.id=j.company_id ORDER BY j.created_at DESC LIMIT 5")->fetchAll();out($data);

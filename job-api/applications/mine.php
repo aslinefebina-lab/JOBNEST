@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__ . "/../config/db.php";$u=auth(["candidate"]);$s=$pdo->prepare("SELECT a.id,a.status,a.applied_at,a.cover_note,j.title,j.location,j.job_type,c.company_name FROM applications a JOIN candidates ca ON ca.id=a.candidate_id JOIN jobs j ON j.id=a.job_id JOIN companies c ON c.id=j.company_id WHERE ca.user_id=? ORDER BY a.applied_at DESC");$s->execute([$u["id"]]);out($s->fetchAll());
